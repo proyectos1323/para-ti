@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta con Contraseña</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Fondo animado de corazones -->
+  <div class="corazones">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💘</span>
+    <span>❤️</span>
+    <span>💝</span>
+    <span>💓</span>
+    <span>💞</span>
+    <span>💟</span>
+  </div>
+
+  <!-- Carta con contraseña -->
+  <div class="carta">
+    <h2>📜 Carta para ti</h2>
+    <p>cual es tu pelicula favorita?</p>
+    <input type="password" id="clave" placeholder="Contraseña">
+    <br>
+    <button onclick="verificar()">Entrar</button>
+  </div>
+
+  <!-- Ventana emergente -->
+  <div id="miModal" class="modal">
+    <div class="modal-contenido">
+      <h2>🎉 Bienvenido</h2>
+      <p id="mensaje">Desde el 2022 te recuerdo, y desde entonces me pareciste una chica increíblemente linda.
+Me encanta pasar tiempo contigo, aunque a veces me dé pena demostrarlo. Disfruto ir a tu casa
+y hablar de cualquier cosa, desde lo más trivial hasta lo más absurdo o complicado, porque lo importante
+es escucharte.
+
+Tu voz me envuelve y tus ojos… esos ojos tan hermosos, tan profundos como una galaxia,
+siempre logran robarme la atención. Tú ya sabes cuánto me pierdo en ellos cada vez que hablamos,
+y aún así no dejo de sorprenderme de lo lindos que son tus ojitos.
+      </p>
+      <button class="cerrar" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function verificar() {
+      const clave = document.getElementById("clave").value;
+      const passwordCorrecta = "la princesa y el sapo"; // 👉 cambia tu contraseña aquí
+
+      if (clave === passwordCorrecta) {
+        document.getElementById("miModal").style.display = "flex";
+      } else {
+        alert("❌ Contraseña incorrecta");
+      }
+    }
+
+    function cerrarModal() {
+      document.getElementById("miModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
